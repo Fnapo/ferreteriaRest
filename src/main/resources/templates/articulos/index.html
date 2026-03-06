@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Articulos</title>
+    <!-- CSS de Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" th:href="@{/css/estilos.css}" />
+  </head>
+  <body class="a-100 overflow-hidden">
+    <div class="h-10p"></div>
+    <div class="container h-90p overflow-y-auto">
+      <table class="table table-striped table-responsive">
+        <thead class="sticky-top">
+          <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th class="col-5">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="articulo : ${articulos}">
+            <td th:text="${articulo.getId()}">Id del Articulo</td>
+            <td th:text="${articulo.getNombre()}">Nombre del Articulo</td>
+            <td>
+              <div class="d-flex justify-content-around">
+                <a
+                  class="btn btn-primary col-3"
+                  th:href="@{/detalles/{id}(id=${articulo.getId()})}"
+                  >Detalles</a
+                >
+                <a
+                  class="btn btn-success col-3"
+                  th:href="@{/actualizar/{id}(id=${articulo.getId()})}"
+                  >Actualizar</a
+                >
+                <a
+                  class="btn btn-danger col-3"
+                  th:href="@{/borrar/{id}(id=${articulo.getId()})}"
+                  >Borrar</a
+                >
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- JS de Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

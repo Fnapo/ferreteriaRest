@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Insertar</title>
+    <!-- CSS de Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- CSS personalizado -->
+    <!-- <link href="/estilos.css" rel="stylesheet" />-->
+  </head>
+  <body>
+    <div class="container">
+      <form th:action="@{/actualizar}" th:object="${modificado}" method="post">
+        <input
+          class="d-none"
+          type="number"
+          id="id"
+          name="id"
+          th:value="${modificado.getId()}"
+        />
+        <div class="row mb-3">
+          <label for="nombre" class="form-label">Nombre del Artículo:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="nombre"
+            name="nombre"
+            th:field="*{nombre}"
+            required
+          />
+        </div>
+        <div class="row mb-3">
+          <label for="precio" class="form-label">Precio del Artículo:</label>
+          <input
+            type="number"
+            class="form-control"
+            id="precio"
+            name="precio"
+            step="0.01"
+            min="0.05"
+            max="1000.00"
+            th:field="*{precio}"
+            required
+          />
+        </div>
+        <div class="row mb-3">
+          <label for="existencias" class="form-label">Existencias del Artículo:</label>
+          <input
+          type="number"
+            class="form-control"
+            id="existencias"
+            name="existencias"
+            min="0"
+            max="10000"
+            step="1"
+            th:field="*{existencias}"
+            required
+          >
+          </input>
+        </div>
+        <div class="d-flex justify-content-around">
+          <button type="submit" class="btn btn-primary col-3">
+            Guardar Artículo
+          </button>
+          <button type="reset" class="btn btn-success col-3">Resetear</button>
+          <a class="btn btn-info col-3" th:href="@{/}"
+            >Listar Artículos</a
+          >
+        </div>
+      </form>
+    </div>
+    <!-- JS de Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
