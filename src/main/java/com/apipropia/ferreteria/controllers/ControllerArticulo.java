@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.apipropia.ferreteria.dtos.ArticuloDto;
+import com.apipropia.ferreteria.dtos.CreateArticuloDto;
 import com.apipropia.ferreteria.services.ServiceArticulo;
 import org.springframework.ui.Model;
 
@@ -30,6 +31,32 @@ public class ControllerArticulo {
     return "articulos/index";
   }
 
+  @GetMapping("/crear")
+  public String crear(Model model) {
+    model.addAttribute("nuevo", new CreateArticuloDto());
+
+    return "articulos/crear";
+  }
+
+  @PostMapping("/crear")
+  public String guardar(@ModelAttribute CreateArticuloDto nuevo) {
+    servicio.guardar(nuevo);
+
+    return "redirect:/";
+  }
+
+  @GetMapping("/detalles/{id}")
+  public String detalles(@PathVariable long id, Model model) {
+    ArticuloDto registro = servicio.buscarId(id);
+
+    if (registro == null) {
+      return "redirect:/";
+    }
+    model.addAttribute("registro", registro);
+
+    return "articulos/detalles";
+  }
+
   @GetMapping("/actualizar/{id}")
   public String actualizar(@PathVariable long id, Model model) {
     ArticuloDto registro = servicio.buscarId(id);
@@ -45,6 +72,25 @@ public class ControllerArticulo {
   @PostMapping("/actualizar")
   public String guardar(@ModelAttribute ArticuloDto modificado) {
     servicio.guardar(modificado);
+
+    return "redirect:/";
+  }
+
+  @GetMapping("/borrar/{id}")
+  public String borrar(@PathVariable long id, Model model) {
+    ArticuloDto registro = servicio.buscarId(id);
+
+    if (registro == null) {
+      return "redirect:/";
+    }
+    model.addAttribute("registro", registro);
+
+    return "articulos/borrar";
+  }
+
+  @PostMapping("/borrar")
+  public String borrar(@ModelAttribute ArticuloDto registro) {
+    servicio.borrar(registro.getId());
 
     return "redirect:/";
   }

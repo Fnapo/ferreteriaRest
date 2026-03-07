@@ -5,6 +5,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpRequest.BodyPublishers;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -12,6 +13,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.apipropia.ferreteria.dtos.ArticuloDto;
+import com.apipropia.ferreteria.dtos.CreateArticuloDto;
 
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
@@ -95,6 +97,55 @@ public class ServiceArticulo {
     } catch (Exception e) {
       System.err.println(
           "Error: La petición Patch ha lanzado una excepción -> " + e.getMessage() +
+              " A las: "
+              + LocalDateTime.now());
+    }
+  }
+
+  public void guardar(CreateArticuloDto nuevo) {
+    try {
+      ObjectMapper mapper = new ObjectMapper();
+      String jsonBody = mapper.writeValueAsString(nuevo);
+      HttpRequest request = HttpRequest.newBuilder()
+          .uri(new URI(url + "/insertar"))
+          .header("Content-Type", "application/json")
+          .POST(HttpRequest.BodyPublishers.ofString(jsonBody, StandardCharsets.UTF_8))
+          .build();
+
+      HttpResponse<String> respuesta = clienteArticulos.send(request,
+          HttpResponse.BodyHandlers.ofString());
+
+      if (respuesta.statusCode() < 300) {
+        System.out.println("Correcto");
+      } else {
+        System.out.println("Error");
+      }
+    } catch (Exception e) {
+      System.err.println(
+          "Error: La petición Post ha lanzado una excepción -> " + e.getMessage() +
+              " A las: "
+              + LocalDateTime.now());
+    }
+  }
+
+  public void borrar(long id) {
+    try {
+      HttpRequest request = HttpRequest.newBuilder()
+          .uri(new URI(url + "/borrar/" + id))
+          .DELETE()
+          .build();
+
+      HttpResponse<String> respuesta = clienteArticulos.send(request,
+          HttpResponse.BodyHandlers.ofString());
+
+      if (respuesta.statusCode() < 300) {
+        System.out.println("Correcto");
+      } else {
+        System.out.println("Error");
+      }
+    } catch (Exception e) {
+      System.err.println(
+          "Error: La petición DELETE ha lanzado una excepción -> " + e.getMessage() +
               " A las: "
               + LocalDateTime.now());
     }

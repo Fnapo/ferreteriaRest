@@ -6,6 +6,14 @@
   height: 10%;
 }
 
+.h-80p {
+  height: 80%;
+}
+
+.h-20p {
+  height: 20%;
+}
+
 .a-100 {
   height: 100vh;
 }

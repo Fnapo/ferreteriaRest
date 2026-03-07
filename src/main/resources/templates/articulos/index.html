@@ -12,9 +12,17 @@
     <!-- CSS personalizado -->
     <link rel="stylesheet" th:href="@{/css/estilos.css}" />
   </head>
+
   <body class="a-100 overflow-hidden">
-    <div class="h-10p"></div>
-    <div class="container h-90p overflow-y-auto">
+    <div
+      class="container h-20p d-flex justify-content-center align-items-center flex-column"
+    >
+      <h1 class="text-center">Listado de los Artículos</h1>
+      <a class="btn btn-primary col-12 col-md-4 mt-4" th:href="@{/crear}">
+        Agregar un Artículo
+      </a>
+    </div>
+    <div class="container h-80p overflow-y-auto">
       <table class="table table-striped table-responsive">
         <thead class="sticky-top">
           <tr>
